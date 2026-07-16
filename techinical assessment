@@ -1,0 +1,114 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOIzy9BvwB34omCN6xEx5D3",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/narendra7032/Huntington_Diease/blob/main/techinical%20assessment\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 8,
+      "metadata": {
+        "id": "5ow3_kqp-0Y7"
+      },
+      "outputs": [],
+      "source": [
+        "import sys\n",
+        "\n",
+        "def solve():\n",
+        "\n",
+        "    input_data = sys.stdin.read().split()\n",
+        "    if not input_data:\n",
+        "        return\n",
+        "\n",
+        "    n = int(input_data[0])\n",
+        "    intervals = []\n",
+        "\n",
+        "\n",
+        "    idx = 1\n",
+        "    for _ in range(n):\n",
+        "        if idx >= len(input_data):\n",
+        "            break\n",
+        "        start = int(input_data[idx])\n",
+        "        end = int(input_data[idx+1])\n",
+        "        intervals.append((start, end))\n",
+        "        idx += 2\n",
+        "\n",
+        "    if not intervals:\n",
+        "        return\n",
+        "\n",
+        "\n",
+        "    intervals.sort(key=lambda x: x[0])\n",
+        "\n",
+        "\n",
+        "    merged = []\n",
+        "    for current in intervals:\n",
+        "\n",
+        "        if not merged or merged[-1][1] < current[0]:\n",
+        "            merged.append(current)\n",
+        "        else:\n",
+        "\n",
+        "            merged[-1] = (merged[-1][0], max(merged[-1][1], current[1]))\n",
+        "\n",
+        "\n",
+        "    output = [f\"{start} {end}\" for start, end in merged]\n",
+        "    print(\"\\n\".join(output))\n",
+        "\n",
+        "if __name__ == '__main__':\n",
+        "    solve()"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#problem 3\n",
+        "import sys\n",
+        "\n",
+        "def solve():\n",
+        "    input_data = sys.stdin.read().split()\n",
+        "    if not input_data:\n",
+        "        return\n",
+        "    s = input_data[0]\n",
+        "\n",
+        "    char_map = {}\n",
+        "    left = 0\n",
+        "    max_len = 0\n",
+        "    for right in range(len(s)):\n",
+        "        if s[right] in char_map and char_map[s[right]] >= left:\n",
+        "            left = char_map[s[right]] + 1\n",
+        "        char_map[s[right]] = right\n",
+        "        max_len = max(max_len, right - left + 1)\n",
+        "    print(max_len)\n",
+        "\n",
+        "if __name__ == '__main__':\n",
+        "    solve()"
+      ],
+      "metadata": {
+        "id": "EwsqUXYRBFEQ"
+      },
+      "execution_count": 9,
+      "outputs": []
+    }
+  ]
+}
